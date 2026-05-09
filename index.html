@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, shrink-to-fit=no">
+  <title>Bâtiment A36 • Bouraada</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #1e3a5f;
+      --accent: #e94560;
+      --accent2: #f97316;
+      --gold: #eab308;
+      --green: #10b981;
+      --whatsapp: #25D366;
+      --blue: #3b82f6;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+      --radius: 20px;
+      --radius-sm: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', 'Cairo', sans-serif;
+      background: var(--bg);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(233,69,96,0.03) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(59,130,246,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(234,179,8,0.03) 0%, transparent 60%);
+      min-height: 100vh;
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* ========== FLOATING SHAPES ========== */
+    .floating-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.06;
+      animation: floatShape 20s infinite ease-in-out;
+    }
+
+    .shape-1 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent);
+      top: -80px;
+      right: -80px;
+      animation-delay: 0s;
+    }
+
+    .shape-2 {
+      width: 250px;
+      height: 250px;
+      background: var(--blue);
+      bottom: -60px;
+      left: -60px;
+      animation-delay: -7s;
+      animation-duration: 22s;
+    }
+
+    .shape-3 {
+      width: 200px;
+      height: 200px;
+      background: var(--gold);
+      top: 50%;
+      left: 50%;
+      animation-delay: -14s;
+      animation-duration: 18s;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.2); }
+      66% { transform: translate(-40px, 20px) scale(0.9); }
+    }
+
+    /* ========== MAIN CONTAINER ========== */
+    .main-container {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.8rem 1.5rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--blue), var(--green));
+      animation: headerRainbow 4s infinite linear;
+      background-size: 200% 100%;
+    }
+
+    @keyframes headerRainbow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .header-icon {
+      width: 75px;
+      height: 75px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: white;
+      font-size: 2rem;
+      box-shadow: 0 10px 25px rgba(233,69,96,0.3);
+      animation: iconBounce 3s infinite ease-in-out;
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .header h1 {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .header .quartier {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fef2f2;
+      color: var(--accent);
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      border: 1px solid #fecaca;
+    }
+
+    .header .quartier i {
+      color: var(--accent);
+      animation: pinJump 1.5s infinite;
+    }
+
+    @keyframes pinJump {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .designer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 500;
+      background: #f8fafc;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .designer-tag span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ========== STATS ========== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 0.4rem;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #fecaca;
+    }
+
+    .stat-card .stat-icon {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-card .stat-value {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.62rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    /* ========== EMERGENCY BUTTONS ========== */
+    .emergency-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .emergency-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.3rem;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.6rem;
+      font-weight: 700;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .emergency-btn i {
+      font-size: 1.2rem;
+    }
+
+    .emergency-btn.urgent {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .emergency-btn.urgent i {
+      color: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    .emergency-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ========== SEARCH ========== */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 3rem;
+      padding: 0.7rem 1.2rem;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+      transition: all 0.3s;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(233,69,96,0.1);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      font-size: 0.85rem;
+      width: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-light);
+    }
+
+    .search-box i {
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    /* ========== SECTION TITLE ========== */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      padding: 0 0.2rem;
+    }
+
+    .section-title i {
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .section-title .count {
+      background: #fef2f2;
+      color: var(--accent);
+      padding: 0.2rem 0.7rem;
+      border-radius: 1rem;
+      font-size: 0.7rem;
+      margin-left: auto;
+    }
+
+    /* ========== FLOOR CARD ========== */
+    .floor-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      margin-bottom: 0.8rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+
+    .floor-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .floor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.2rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.2s;
+    }
+
+    .floor-header:active {
+      background: #f8fafc;
+    }
+
+    .floor-info {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .floor-number {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), #2d5a87);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 10px rgba(30,58,95,0.2);
+    }
+
+    .floor-number.rdc {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    .floor-details h4 {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .floor-details span {
+      font-size: 0.68rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .floor-badge {
+      background: #f1f5f9;
+      color: var(--text-light);
+      padding: 0.25rem 0.7rem;
+      border-radius: 1rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+    }
+
+    .floor-arrow {
+      color: #94a3b8;
+      transition: transform 0.3s ease;
+      font-size: 0.8rem;
+    }
+
+    .floor-arrow.open {
+      transform: rotate(180deg);
+    }
+
+    .owners-list {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .owners-list.show {
+      max-height: 1200px;
+    }
+
+    .owner-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.2rem;
+      border-top: 1px solid #f1f5f9;
+      gap: 0.5rem;
+      transition: background 0.2s;
+      flex-wrap: wrap;
+    }
+
+    .owner-item:hover {
+      background: #fafbfc;
+    }
+
+    .owner-item.empty {
+      background: #fefce8;
+      opacity: 0.75;
+    }
+
+    .owner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .apt-tag {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.75rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .apt-tag.f4 {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    .apt-tag.f3 {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .apt-tag.rdc {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .owner-name {
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .owner-name.empty-name {
+      color: #d97706;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .owner-type {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .type-f3 {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .type-f4 {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .type-rdc {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-call {
+      background: #ecfdf5;
+      color: var(--green);
+      border: 2px solid #a7f3d0;
+    }
+
+    .btn-call:hover {
+      background: var(--green);
+      color: white;
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(16,185,129,0.3);
+    }
+
+    .btn-wa {
+      background: #f0fdf4;
+      color: var(--whatsapp);
+      border: 2px solid #bbf7d0;
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp);
+      color: white;
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(37,211,102,0.3);
+    }
+
+    .btn-disabled {
+      background: #f8fafc;
+      color: #cbd5e1;
+      border: 2px solid #e2e8f0;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .empty-badge {
+      font-size: 0.65rem;
+      color: #d97706;
+      background: #fffbeb;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid #fde68a;
+      white-space: nowrap;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      text-align: center;
+      padding: 2rem 0 1rem;
+      color: var(--text-light);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .footer i {
+      color: var(--accent);
+      margin: 0 0.2rem;
+      animation: heartBeat 1.5s infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.25); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.2); }
+      60% { transform: scale(1); }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (min-width: 768px) {
+      .main-container { padding: 2rem; }
+      .header h1 { font-size: 2.2rem; }
+    }
+
+    @media (max-width: 400px) {
+      .header h1 { font-size: 1.5rem; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .emergency-row { grid-template-columns: repeat(2, 1fr); }
+      .owner-item { flex-direction: column; align-items: flex-start; }
+      .action-btns { align-self: flex-end; }
+      .owner-name { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== FLOATING SHAPES ===== -->
+  <div class="floating-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="main-container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+      <div class="header-icon">
+        <i class="fas fa-building"></i>
+      </div>
+      <h1>Bâtiment A36</h1>
+      <div class="quartier">
+        <i class="fas fa-map-marker-alt"></i> Quartier Bouraada
+      </div>
+      <div class="designer-tag">
+        <i class="fas fa-pen-fancy"></i> Conçu par <span>Walid</span>
+      </div>
+    </div>
+
+    <!-- ===== STATS ===== -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-layer-group" style="color:#3b82f6;"></i></div>
+        <div class="stat-value">10</div>
+        <div class="stat-label">Étages</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-door-open" style="color:#10b981;"></i></div>
+        <div class="stat-value">38</div>
+        <div class="stat-label">Apparts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-user-check" style="color:#f59e0b;"></i></div>
+        <div class="stat-value">24</div>
+        <div class="stat-label">Contacts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-user-clock" style="color:#e94560;"></i></div>
+        <div class="stat-value">14</div>
+        <div class="stat-label">Disponibles</div>
+      </div>
+    </div>
+
+    <!-- ===== EMERGENCY ===== -->
+    <div class="emergency-row">
+      <a href="tel:1547" class="emergency-btn urgent">
+        <i class="fas fa-shield-haltered"></i>
+        <span>Police</span>
+      </a>
+      <a href="tel:14" class="emergency-btn urgent">
+        <i class="fas fa-fire-extinguisher"></i>
+        <span>Pompiers</span>
+      </a>
+      <a href="tel:16" class="emergency-btn">
+        <i class="fas fa-hospital" style="color:#3b82f6;"></i>
+        <span>Hôpital</span>
+      </a>
+      <a href="tel:1155" class="emergency-btn">
+        <i class="fas fa-bolt" style="color:#f59e0b;"></i>
+        <span>SONELGAZ</span>
+      </a>
+    </div>
+
+    <!-- ===== SEARCH ===== -->
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Rechercher un nom ou numéro d'appartement..." oninput="filterFloors()">
+    </div>
+
+    <!-- ===== SECTION TITLE ===== -->
+    <div class="section-title">
+      <i class="fas fa-list-ol"></i> Liste des appartements
+      <span class="count">38 appts</span>
+    </div>
+
+    <!-- ===== FLOORS ===== -->
+    <div id="floorsContainer"></div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+      <p><i class="fas fa-heart"></i> Bâtiment A36 - Quartier Bouraada <i class="fas fa-heart"></i></p>
+      <p style="color: var(--accent); font-weight: 600;">© Design by Walid • Tous droits réservés</p>
+    </div>
+  </div>
+
+  <script>
+    // ===== STRUCTURE DES APPARTEMENTS =====
+    // RDC: 2 appts (1,2)
+    // Étage 1 à 9: 4 appts chacun
+    // Numérotation: Appt = (floor-1)*4 + pos
+
+    const ownersData = {};
+
+    // Initialiser la structure
+    ownersData[0] = [
+      { apt: 1, name: null, phones: [], type: "RDC" },
+      { apt: 2, name: null, phones: [], type: "RDC" }
+    ];
+
+    for (let floor = 1; floor <= 9; floor++) {
+      ownersData[floor] = [];
+      for (let pos = 0; pos < 4; pos++) {
+        const aptNum = (floor - 1) * 4 + pos + 1;
+        const type = pos < 2 ? "F3" : "F4";
+        ownersData[floor].push({
+          apt: aptNum,
+          name: null,
+          phones: [],
+          type: type
+        });
+      }
+    }
+
+    // ===== DONNÉES RÉELLES =====
+    const realData = [
+      // Étage 1
+      { name: "Boukhenoufa Hassen", apt: 1, phones: ["0549187160"] },
+      { name: "Belkaid Rachid", apt: 5, phones: ["0770188124", "0556413721"] },
+      { name: "Saidi Abdelhalim", apt: 6, phones: ["0661746639"] },
+      // Étage 2
+      { name: "Maarouf Yacine", apt: 8, phones: ["0550709291"] },
+      { name: "Kessoum Ali", apt: 9, phones: ["0553880663"] },
+      // Étage 3
+      { name: "Ben Salah Ahmed", apt: 11, phones: ["0776605746"] },
+      { name: "Boukaguer", apt: 12, phones: ["0774107977"] },
+      { name: "Kharouf Chekir", apt: 15, phones: ["0551998180"] },
+      // Étage 4
+      { name: "Nadir", apt: 16, phones: ["0660639556"] },
+      { name: "Ahmed", apt: 17, phones: ["0552768645"] },
+      { name: "Yacef Ismail", apt: 18, phones: ["0560937938"] },
+      // Étage 5
+      { name: "Lesslous Amine", apt: 19, phones: ["0770251470"] },
+      { name: "Ali / Smir", apt: 21, phones: ["0557112117", "0558713628"] },
+      { name: "Omrad Achref", apt: 22, phones: ["0661811740", "0549494448"] },
+      // Étage 6
+      { name: "Yamoudjat", apt: 25, phones: ["0551210639"] },
+      // Étage 7
+      { name: "Aliani", apt: 27, phones: ["0551700124"] },
+      { name: "Ourkhou Mhamed", apt: 28, phones: ["0790060636"] },
+      { name: "Hassiane Lamine", apt: 29, phones: ["0560329316"] },
+      // Étage 8
+      { name: "Aksouh", apt: 32, phones: ["0795228607"] },
+      { name: "Kalami", apt: 33, phones: ["0542854719", "0550424048"] },
+      { name: "Walid", apt: 34, phones: ["0795582472"] },
+      // Étage 9
+      { name: "Abou Elias", apt: 35, phones: ["0555576046"] },
+      { name: "Barka", apt: 38, phones: ["0540495005"] }
+    ];
+
+    // Remplir les données réelles
+    realData.forEach(entry => {
+      const aptNum = parseInt(entry.apt);
+      let floor;
+      let posInFloor;
+      
+      if (aptNum <= 2) {
+        floor = 0;
+        posInFloor = aptNum - 1;
+      } else {
+        floor = Math.floor((aptNum - 1) / 4) + 1;
+        posInFloor = (aptNum - 1) % 4;
+        
+        // Correction pour le calcul
+        if (aptNum >= 5) {
+          floor = Math.floor((aptNum - 1) / 4) + 1;
+          posInFloor = (aptNum - 1) % 4;
+        }
+      }
+
+      if (ownersData[floor] && ownersData[floor][posInFloor]) {
+        if (ownersData[floor][posInFloor].name && ownersData[floor][posInFloor].name !== entry.name) {
+          // Appartement partagé
+          ownersData[floor][posInFloor].name = ownersData[floor][posInFloor].name + " / " + entry.name;
+          ownersData[floor][posInFloor].phones = [...ownersData[floor][posInFloor].phones, ...entry.phones];
+        } else {
+          ownersData[floor][posInFloor].name = entry.name;
+          ownersData[floor][posInFloor].phones = entry.phones;
+        }
+      }
+    });
+
+    // ===== CONSTRUCTION HTML =====
+    const floorsContainer = document.getElementById('floorsContainer');
+
+    function buildFloors() {
+      floorsContainer.innerHTML = '';
+      
+      for (let floor = 0; floor <= 9; floor++) {
+        const owners = ownersData[floor];
+        const card = document.createElement('div');
+        card.className = 'floor-card';
+        card.setAttribute('data-floor', floor);
+        
+        const floorLabel = floor === 0 ? 'Rez-de-chaussée (RDC)' : `Étage ${floor}`;
+        const fid = 'floor-' + floor;
+        
+        const filledCount = owners.filter(o => o.name !== null).length;
+        const totalCount = owners.length;
+        
+        card.innerHTML = `
+          <div class="floor-header" onclick="toggleFloor('${fid}')">
+            <div class="floor-info">
+              <div class="floor-number ${floor === 0 ? 'rdc' : ''}">${floor === 0 ? 'RDC' : floor}</div>
+              <div class="floor-details">
+                <h4>${floorLabel}</h4>
+                <span>${filledCount}/${totalCount} occupé${filledCount > 1 ? 's' : ''}</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <span class="floor-badge">${totalCount} appt</span>
+              <i class="fas fa-chevron-down floor-arrow" id="arrow-${fid}"></i>
+            </div>
+          </div>
+          <div class="owners-list" id="${fid}">
+            ${owners.map(o => {
+              const typeClass = o.type === 'F4' ? 'f4' : o.type === 'F3' ? 'f3' : 'rdc';
+              const typeLabel = o.type;
+              const isEmpty = o.name === null;
+              
+              let phonesHtml = '';
+              if (isEmpty) {
+                phonesHtml = `
+                  <span class="empty-badge"><i class="fas fa-phone-slash"></i> Sans téléphone</span>
+                `;
+              } else if (o.phones.length === 0) {
+                phonesHtml = `
+                  <span class="empty-badge"><i class="fas fa-phone-slash"></i> Sans téléphone</span>
+                `;
+              } else {
+                phonesHtml = o.phones.map(p => `
+                  <a href="tel:+213${p}" class="btn-icon btn-call" title="Appeler ${p}">
+                    <i class="fas fa-phone-alt"></i>
+                  </a>
+                  <a href="https://wa.me/213${p}" target="_blank" class="btn-icon btn-wa" title="WhatsApp ${p}">
+                    <i class="fab fa-whatsapp"></i>
+                  </a>
+                `).join('');
+              }
+              
+              const displayName = isEmpty ? 'Sans nom' : o.name;
+              const nameClass = isEmpty ? 'empty-name' : '';
+              
+              return `
+                <div class="owner-item ${isEmpty ? 'empty' : ''}" data-search="${displayName.toLowerCase()} ${o.apt}">
+                  <div class="owner-left">
+                    <div class="apt-tag ${typeClass}">${o.apt}</div>
+                    <span class="owner-name ${nameClass}">${displayName}</span>
+                    <span class="owner-type type-${typeLabel.toLowerCase()}">${typeLabel}</span>
+                  </div>
+                  <div class="action-btns">
+                    ${phonesHtml}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        
+        floorsContainer.appendChild(card);
+      }
+    }
+
+    buildFloors();
+
+    // ===== TOGGLE FLOOR =====
+    function toggleFloor(fid) {
+      const list = document.getElementById(fid);
+      const arrow = document.getElementById('arrow-' + fid);
+      
+      if (list.classList.contains('show')) {
+        list.classList.remove('show');
+        arrow.classList.remove('open');
+      } else {
+        // Fermer les autres
+        document.querySelectorAll('.owners-list.show').forEach(el => {
+          if (el.id !== fid) {
+            el.classList.remove('show');
+            const otherArrow = document.getElementById('arrow-' + el.id);
+            if (otherArrow) otherArrow.classList.remove('open');
+          }
+        });
+        list.classList.add('show');
+        arrow.classList.add('open');
+      }
+    }
+
+    // ===== RECHERCHE =====
+    function filterFloors() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const floorCards = document.querySelectorAll('.floor-card');
+      
+      floorCards.forEach(card => {
+        const floor = parseInt(card.getAttribute('data-floor'));
+        const fid = 'floor-' + floor;
+        const list = document.getElementById(fid);
+        if (!list) return;
+        
+        const items = list.querySelectorAll('.owner-item');
+        let hasVisible = false;
+        
+        items.forEach(item => {
+          const searchData = item.getAttribute('data-search');
+          if (q === '' || searchData.includes(q)) {
+            item.style.display = 'flex';
+            hasVisible = true;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+        
+        card.style.display = (q === '' || hasVisible) ? '' : 'none';
+        
+        if (q !== '' && hasVisible) {
+          list.classList.add('show');
+          const arrow = document.getElementById('arrow-' + fid);
+          if (arrow) arrow.classList.add('open');
+        }
+      });
+      
+      if (q === '') {
+        document.querySelectorAll('.owners-list.show').forEach(l => l.classList.remove('show'));
+        document.querySelectorAll('.floor-arrow.open').forEach(a => a.classList.remove('open'));
+      }
+    }
+
+    // Ouvrir le RDC par défaut
+    setTimeout(() => {
+      toggleFloor('floor-0');
+    }, 300);
+  </script>
+</body>
+</html>
